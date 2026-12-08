@@ -122,3 +122,22 @@ classes отсутствуют в полученных JAR. Hosted CI после
 и26.3 runtime acceptance проверяются отдельно. Local `clean` перед первым
 шагом нужен после удаления source classes; свежий CI checkout уже не содержит
 прежних target outputs.
+
+## Paper 26.4 source check — 8 December 2026
+
+The opt-in `paper-26.4-candidate` profile compiles and tests the Bukkit module
+against the provided Paper API `26.4.build.50-alpha`. Maven writes its Bukkit
+outputs to `bukkit/target/paper-26.4-candidate`. The normal build selects Paper
+API `26.3.build.248-stable` and uses the existing checked-in dependency lock.
+
+Run the candidate check with Maven 3.9.11 and Java 25.
+
+```sh
+mvn -Ppaper-26.4-candidate -pl bukkit -am --batch-mode --no-snapshot-updates --strict-checksums test
+```
+
+All 27 Bukkit tests and 20 Core tests passed. One existing Core test was
+skipped. This check covers the Java API and unit tests. Runtime admission still
+requires the locked 26.4 build inputs, the exact backend and proxy binaries, and
+integrated premium and AuthMe login tests with a vanilla 26.4 client.
+[Paper 26.4 build 50 API POM](https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.4.build.50-alpha/paper-api-26.4.build.50-alpha.pom)

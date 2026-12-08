@@ -31,6 +31,7 @@
 
     <properties>
         <maven.compiler.release>25</maven.compiler.release>
+        <fastlogin.paper.version>26.3.build.248-stable</fastlogin.paper.version>
     </properties>
 
     <parent>
@@ -168,7 +169,7 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <version>26.3.build.248-stable</version>
+            <version>${fastlogin.paper.version}</version>
             <scope>provided</scope>
             <!-- Use our own newer api version -->
             <exclusions>
@@ -384,4 +385,16 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <profiles>
+        <profile>
+            <id>paper-26.4-candidate</id>
+            <properties>
+                <fastlogin.paper.version>26.4.build.50-alpha</fastlogin.paper.version>
+            </properties>
+            <build>
+                <directory>${project.basedir}/target/paper-26.4-candidate</directory>
+            </build>
+        </profile>
+    </profiles>
 </project>
