@@ -139,8 +139,13 @@ def main() -> int:
     )
     parser.add_argument("--resolve", action="store_true", help="resolve locked JARs without compiling sources")
     parser.add_argument("--maven-bin", default="mvn", help="Maven executable for --resolve")
+    parser.add_argument("--mc-26.4.1", dest="candidate_2641", action="store_true",
+                        help="verify the mc-26.4.1-candidate graph and additional locked inputs")
     args = parser.parse_args()
     lock = json.loads(LOCK.read_text(encoding="utf-8"))
+    if args.candidate_2641:
+        extra = json.loads((ROOT / "docs" / "BUILD_INPUTS.26.4.1.json").read_text(encoding="utf-8"))
+        lock["maven"].extend(extra["maven"])
     if args.resolve and resolve_locked(lock, args.maven_repo, args.maven_bin) != 0:
         return 1
     errors: list[str] = []
@@ -174,7 +179,8 @@ def main() -> int:
 
     for module in ("core", "bukkit", "bungee", "velocity"):
         actual = ROOT / module / "target" / "dependency-tree.txt"
-        expected = ROOT / "docs" / "dependency-tree" / f"{module}.txt"
+        suffix = "-26.4.1" if args.candidate_2641 and module in {"bukkit", "velocity"} else ""
+        expected = ROOT / "docs" / "dependency-tree" / f"{module}{suffix}.txt"
         if not actual.is_file():
             errors.append(f"{module}: generate dependency tree before verification")
         elif actual.read_bytes() != expected.read_bytes():

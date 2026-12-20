@@ -261,4 +261,18 @@
             <scope>provided</scope>
         </dependency>
     </dependencies>
+
+    <profiles>
+        <profile>
+            <id>mc-26.4.1-candidate</id>
+            <properties>
+                <velocity.api.version>4.4.1</velocity.api.version>
+                <velocity.api.resolvedVersion>4.4.1</velocity.api.resolvedVersion>
+                <velocity.api.sha256>2ee1cd2e2d91939d23cb77ad3ded826aad107fb1c4ca837e76d180a3e3f3cb6b</velocity.api.sha256>
+            </properties>
+            <build>
+                <directory>${project.basedir}/target/mc-26.4.1-candidate</directory>
+            </build>
+        </profile>
+    </profiles>
 </project>

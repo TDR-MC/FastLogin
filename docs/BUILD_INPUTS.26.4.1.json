@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "maven": [
+    {
+      "coordinate": "com.google.code.gson:gson",
+      "repository_path": "com/google/code/gson/gson/2.15.0",
+      "artifact_id": "gson",
+      "version": "2.15.0",
+      "resolved_version": "2.15.0",
+      "jar_sha256": "96d3dd843dc2911de01cdabcd50064cb9e860353102a0a78c96fd833d396fc7d",
+      "pom_sha256": "426bc968a4e521865a58dd17a60389fed6195a1c357e3eb8bcb7cae31387bcae"
+    },
+    {
+      "coordinate": "com.google.errorprone:error_prone_annotations",
+      "repository_path": "com/google/errorprone/error_prone_annotations/2.50.0",
+      "artifact_id": "error_prone_annotations",
+      "version": "2.50.0",
+      "resolved_version": "2.50.0",
+      "jar_sha256": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a",
+      "pom_sha256": "71a0680d277324bab46bec4b00f6f111c1b794a931d0d8cda79bcb9246982f92"
+    },
+    {
+      "coordinate": "com.google.errorprone:error_prone_annotations",
+      "repository_path": "com/google/errorprone/error_prone_annotations/2.52.0",
+      "artifact_id": "error_prone_annotations",
+      "version": "2.52.0",
+      "resolved_version": "2.52.0",
+      "jar_sha256": "24822b246a2da324006fc5a1c940b1d2cf9cd716e530155c39fea695d5ab01c4",
+      "pom_sha256": "a3c61a2dd5bc6052342ce3a61e5a6fc54539cc15e65db3acdc9de3171dd1e580"
+    },
+    {
+      "coordinate": "com.google.guava:guava",
+      "repository_path": "com/google/guava/guava/33.8.0-jre",
+      "artifact_id": "guava",
+      "version": "33.8.0-jre",
+      "resolved_version": "33.8.0-jre",
+      "jar_sha256": "97b79ec3f2c0a6313a0c2df51ce1abdf8907e6531803467b81efcaaf99b35161",
+      "pom_sha256": "92a296728dc8d3c32193fdeb7f0a1e744384f1234ab71d306523f97a9d0cd51b"
+    },
+    {
+      "coordinate": "com.velocitypowered:velocity-api",
+      "repository_path": "com/velocitypowered/velocity-api/4.4.1",
+      "artifact_id": "velocity-api",
+      "version": "4.4.1",
+      "resolved_version": "4.4.1",
+      "jar_sha256": "2ee1cd2e2d91939d23cb77ad3ded826aad107fb1c4ca837e76d180a3e3f3cb6b",
+      "pom_sha256": "a65c8ea75215fa8202e5abc83ed636c213919dc1ccdef766799175be874ad1d9"
+    },
+    {
+      "coordinate": "io.papermc.paper:paper-api",
+      "repository_path": "io/papermc/paper/paper-api/26.4.1.build.78-alpha",
+      "artifact_id": "paper-api",
+      "version": "26.4.1.build.78-alpha",
+      "resolved_version": "26.4.1.build.78-alpha",
+      "jar_sha256": "95a77b8694387b1190e66aa0d68191be7a7ecd96bf9e29eb6f45569362fac3a6",
+      "pom_sha256": "0aeacc8ec7a4ea44f506b62938a6fa7a4d0e897425ab91765d77ed1d078ef08b"
+    },
+    {
+      "coordinate": "it.unimi.dsi:fastutil",
+      "repository_path": "it/unimi/dsi/fastutil/8.5.19",
+      "artifact_id": "fastutil",
+      "version": "8.5.19",
+      "resolved_version": "8.5.19",
+      "jar_sha256": "c767a6bdcb7cb52fe1315ca1f4891389a75e63b2a15a6629865d7740dd3a8cf2",
+      "pom_sha256": "aac55c7b8f510d59170b25cba9ab94dd89434db9a436e624f5ba6004bdbe1f01"
+    },
+    {
+      "coordinate": "org.checkerframework:checker-qual",
+      "repository_path": "org/checkerframework/checker-qual/4.4.0",
+      "artifact_id": "checker-qual",
+      "version": "4.4.0",
+      "resolved_version": "4.4.0",
+      "jar_sha256": "5fcfce0ac50f42b17b7d75023d5afd64211f1bc8ee9a1dea3b4d9e637ae97e9e",
+      "pom_sha256": "080b4505f811deb1b831f74d778bb933fc49703a6a8d372886b26e71be4067e0"
+    }
+  ]
+}

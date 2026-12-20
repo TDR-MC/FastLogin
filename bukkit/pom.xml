@@ -396,5 +396,14 @@
                 <directory>${project.basedir}/target/paper-26.4-candidate</directory>
             </build>
         </profile>
+        <profile>
+            <id>mc-26.4.1-candidate</id>
+            <properties>
+                <fastlogin.paper.version>26.4.1.build.78-alpha</fastlogin.paper.version>
+            </properties>
+            <build>
+                <directory>${project.basedir}/target/mc-26.4.1-candidate</directory>
+            </build>
+        </profile>
     </profiles>
 </project>

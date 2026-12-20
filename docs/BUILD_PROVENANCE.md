@@ -141,3 +141,27 @@ skipped. This check covers the Java API and unit tests. Runtime admission still
 requires the locked 26.4 build inputs, the exact backend and proxy binaries, and
 integrated premium and AuthMe login tests with a vanilla 26.4 client.
 [Paper 26.4 build 50 API POM](https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.4.build.50-alpha/paper-api-26.4.build.50-alpha.pom)
+
+## Minecraft 26.4.1 candidate
+
+Use the opt-in Maven profile below to compile Bukkit against Paper API
+`26.4.1.build.78-alpha` and Velocity against the stable `4.4.1` API. Both
+modules write under `target/mc-26.4.1-candidate`. The default build still uses
+the original 26.3 graph. Run from a Git checkout to populate the commit
+identifier in the plugin descriptor.
+
+```sh
+mvn -Pmc-26.4.1-candidate dependency:tree -DoutputFile=target/dependency-tree.txt --batch-mode --no-snapshot-updates --strict-checksums
+python3 -B scripts/verify-build-inputs.py --mc-26.4.1 --resolve
+mvn -Pmc-26.4.1-candidate package --batch-mode --no-snapshot-updates --strict-checksums
+python3 -B scripts/verify-build-inputs.py --mc-26.4.1
+```
+
+The check retains the base input pins and adds [eight changed artifacts](BUILD_INPUTS.26.4.1.json).
+It verifies the new Bukkit and Velocity trees and the original Core and Bungee
+trees. The [Paper API](https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.4.1.build.78-alpha/)
+is pinned to the digest in Paper build 78. The
+[Velocity API](https://repo.papermc.io/repository/maven-public/com/velocitypowered/velocity-api/4.4.1/)
+is also pinned by the Maven validation task. The source profile does not
+change premium claim settings or enable automatic registration. Testing the
+proxy with real Microsoft sessions remains a separate integration step.
