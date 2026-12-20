@@ -129,6 +129,14 @@ def resolve_locked(lock: dict, maven_repo: Path, maven_bin: str) -> int:
     return 0
 
 
+def tree_paths(module: str, candidate_2641: bool) -> tuple[Path, Path]:
+    build = ROOT / module / "target"
+    if candidate_2641:
+        build = build / "mc-26.4.1-candidate"
+    suffix = "-26.4.1" if candidate_2641 and module in {"bukkit", "velocity"} else ""
+    return build / "dependency-tree.txt", ROOT / "docs" / "dependency-tree" / f"{module}{suffix}.txt"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -178,9 +186,7 @@ def main() -> int:
         count += 1
 
     for module in ("core", "bukkit", "bungee", "velocity"):
-        actual = ROOT / module / "target" / "dependency-tree.txt"
-        suffix = "-26.4.1" if args.candidate_2641 and module in {"bukkit", "velocity"} else ""
-        expected = ROOT / "docs" / "dependency-tree" / f"{module}{suffix}.txt"
+        actual, expected = tree_paths(module, args.candidate_2641)
         if not actual.is_file():
             errors.append(f"{module}: generate dependency tree before verification")
         elif actual.read_bytes() != expected.read_bytes():

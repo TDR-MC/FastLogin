@@ -80,6 +80,18 @@ class ResolveLockedTests(unittest.TestCase):
         self.assertEqual(Counter(requested), Counter((a["coordinate"], a["version"]) for a in lock["maven"]))
         self.assertGreater(len(models), 1)  # The real lock includes distinct versions of one coordinate.
 
+    def test_candidate_trees_never_share_the_default_output(self):
+        for module in ("core", "bukkit", "bungee", "velocity"):
+            current, lock = RESOLVER.tree_paths(module, False)
+            candidate, candidate_lock = RESOLVER.tree_paths(module, True)
+            self.assertEqual(current, ROOT / module / "target/dependency-tree.txt")
+            self.assertEqual(candidate, current.parent / "mc-26.4.1-candidate/dependency-tree.txt")
+            self.assertEqual(lock, ROOT / "docs/dependency-tree" / (module + ".txt"))
+            if module in {"bukkit", "velocity"}:
+                self.assertEqual(candidate_lock, lock.with_name(module + "-26.4.1.txt"))
+            else:
+                self.assertEqual(candidate_lock, lock)
+
     def test_middle_batch_failure_stops_without_resolving_later_versions(self):
         lock = {
             "repositories": [],

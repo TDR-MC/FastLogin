@@ -151,12 +151,14 @@ the original 26.3 graph. Run from a Git checkout to populate the commit
 identifier in the plugin descriptor.
 
 ```sh
-mvn -Pmc-26.4.1-candidate dependency:tree -DoutputFile=target/dependency-tree.txt --batch-mode --no-snapshot-updates --strict-checksums
+mvn -Pmc-26.4.1-candidate dependency:tree -DoutputFile=target/mc-26.4.1-candidate/dependency-tree.txt --batch-mode --no-snapshot-updates --strict-checksums
 python3 -B scripts/verify-build-inputs.py --mc-26.4.1 --resolve
 mvn -Pmc-26.4.1-candidate package --batch-mode --no-snapshot-updates --strict-checksums
 python3 -B scripts/verify-build-inputs.py --mc-26.4.1
 ```
 
+The candidate writes and verifies the dependency trees of all four modules under
+`target/mc-26.4.1-candidate` without replacing the default dependency trees.
 The check retains the base input pins and adds [eight changed artifacts](BUILD_INPUTS.26.4.1.json).
 It verifies the new Bukkit and Velocity trees and the original Core and Bungee
 trees. The [Paper API](https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/26.4.1.build.78-alpha/)
@@ -165,3 +167,24 @@ is pinned to the digest in Paper build 78. The
 is also pinned by the Maven validation task. The source profile does not
 change premium claim settings or enable automatic registration. Testing the
 proxy with real Microsoft sessions remains a separate integration step.
+
+### PlaceholderAPI availability in CI
+
+Both CI workflows check the optional Bukkit compile input
+`me.clip:placeholderapi:2.11.6` before Maven uses it. The original Maven server
+returned HTTP 522 during dependency collection. Existing verified artifacts
+stay in place. On a cold cache the CI script fetches the
+[official Modrinth release](https://modrinth.com/plugin/placeholderapi/version/vkuwyUC6)
+and the [mirrored Maven POM](https://repo.minebench.de/me/clip/placeholderapi/2.11.6/placeholderapi-2.11.6.pom).
+The JAR is a distinct publication of 2.11.6. Both publications have identical
+`PlaceholderExpansion` and `PlaceholderHook` class bytes. The mirror POM uses LF.
+The script verifies its bytes, restores CRLF and checks the original POM hash
+before placing it into the Maven cache. All accepted SHA-256 values are in
+[scripts/prepare_placeholderapi.py](../scripts/prepare_placeholderapi.py).
+
+The bootstrap has no Maven mirror registration, no transitive dependency
+resolution and no overwrite path. An unexpected cached or downloaded digest
+fails the build. Run `python3 -B scripts/prepare_placeholderapi.py` before
+the Maven commands above for a cold CI-style cache. Use `--offline` to check
+existing inputs without downloading. PlaceholderAPI remains a provided,
+optional dependency with transitive dependencies excluded.
